@@ -6,15 +6,15 @@ import java.util.*;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     private static List<String> todo = new ArrayList<>();
-
+    private static Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         int operationNumber = 0;
         boolean isProgrammRunning = true;
         while (isProgrammRunning) {
             try {
                 showOperations();
                 operationNumber = scanner.nextInt();
+                scanner.nextLine();
                 switch (operationNumber) {
                     case 0:
                         isProgrammRunning = false;
@@ -51,7 +51,6 @@ public class Main {
 
     public static void insertIntoTodoList() {
         System.out.printf("Введите название задачи: ");
-        Scanner scanner = new Scanner(System.in);
         todo.add(scanner.nextLine().trim());
         System.out.println("Добавлено!");
     }
@@ -65,21 +64,21 @@ public class Main {
     }
 
     public static void deleteFromTodoListByIndex() {
-        Scanner scanner = new Scanner(System.in);
-        try {
-            System.out.printf("Введите номер для удаления: ");
+        System.out.printf("Введите номер для удаления: ");
+        if(scanner.hasNextInt()) {
             int index = scanner.nextInt();
-            todo.remove(index - 1);
-            System.out.println("Удалено!");
-        } catch (InputMismatchException e) {
-            System.out.println("индекс введен неправильно");
-        } catch (IndexOutOfBoundsException e) {
+            if(index>=1 && index<=todo.size()) {
+                todo.remove(index - 1);
+                System.out.println("Удалено!");
+            }else{
+                System.out.println("индекс введен неправильно");
+            }
+        }else{
             System.out.println("индекс введен неправильно");
         }
     }
 
     public static void deleteFromTodoListByValue() {
-        Scanner scanner = new Scanner(System.in);
         System.out.printf("Введите задачу для удаления: ");
         String input = scanner.nextLine().trim();
         for (int i = 0; i < todo.size(); i++) {
@@ -90,7 +89,6 @@ public class Main {
     }
 
     public static void deleteFromTodoListByKeyWord() {
-        Scanner scanner = new Scanner(System.in);
         System.out.printf("Введите ключевое слово: ");
         String input = scanner.nextLine().trim();
 //        Iterator<String> iterator = todo.iterator();
