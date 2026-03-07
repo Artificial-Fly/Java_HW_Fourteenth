@@ -7,6 +7,7 @@ import java.util.*;
 public class Main {
     private static List<String> todo = new ArrayList<>();
     private static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
         int operationNumber = 0;
         boolean isProgrammRunning = true;
@@ -65,15 +66,15 @@ public class Main {
 
     public static void deleteFromTodoListByIndex() {
         System.out.printf("Введите номер для удаления: ");
-        if(scanner.hasNextInt()) {
+        if (scanner.hasNextInt()) {
             int index = scanner.nextInt();
-            if(index>=1 && index<=todo.size()) {
+            if (index >= 1 && index <= todo.size()) {
                 todo.remove(index - 1);
                 System.out.println("Удалено!");
-            }else{
+            } else {
                 System.out.println("индекс введен неправильно");
             }
-        }else{
+        } else {
             System.out.println("индекс введен неправильно");
         }
     }
